@@ -1,17 +1,257 @@
 <style>
   section#skills {
+    /* Tier colors: monochrome blue via --skill-color, or override per level */
+    --skill-color: #c4e6f5;
+    --skill-low: var(--skill-color);
+    --skill-med: var(--skill-color);
+    --skill-high: var(--skill-color);
+
+    /* Surface & spacing tokens */
+    --skill-track: rgba(206, 206, 206, 0.14);
+    --skills-gap-x: 2.5rem;
+    --skills-gap-y: 2.25rem;
+
     display: grid;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto;
     place-items: center;
+    padding: 0 1rem 1rem;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .skills-subtitle {
+    margin: 2.5rem 1rem 1.5rem;
+    padding: 0.5rem 0;
+    color: var(--light-grey);
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--skills-gap-y) var(--skills-gap-x);
+    margin: 0 0 3rem;
+    width: 100%;
+    list-style: none;
+  }
+
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    transition: var(--svg-transition);
+    cursor: pointer;
+    padding: 0.75rem 0.5rem;
+    width: calc((100% - var(--skills-gap-x)) / 2);
+    user-select: none;
+  }
+
+  @media (max-width: 339px) {
+    .skill-card {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 600px) {
+    section#skills {
+      --skills-gap-x: 3.5rem;
+    }
+
+    .skill-card {
+      width: calc((100% - 2 * var(--skills-gap-x)) / 3);
+    }
+  }
+
+  .skill-card[data-level='low'] {
+    --level-color: var(--skill-low);
+    --level-glow: drop-shadow(0 0 0.12rem color-mix(in srgb, var(--level-color) 22%, transparent));
+    --level-glow-hover: drop-shadow(
+      0 0 0.25rem color-mix(in srgb, var(--level-color) 42%, transparent)
+    );
+    --level-text-glow: drop-shadow(
+      0 0 0.15rem color-mix(in srgb, var(--level-color) 18%, transparent)
+    );
+  }
+
+  .skill-card[data-level='med'] {
+    --level-color: var(--skill-med);
+    --level-glow: drop-shadow(0 0 0.22rem color-mix(in srgb, var(--level-color) 38%, transparent))
+      drop-shadow(0 0 0.55rem color-mix(in srgb, var(--level-color) 18%, transparent));
+    --level-glow-hover: drop-shadow(
+        0 0 0.32rem color-mix(in srgb, var(--level-color) 58%, transparent)
+      )
+      drop-shadow(0 0 0.75rem color-mix(in srgb, var(--level-color) 28%, transparent));
+    --level-text-glow: drop-shadow(
+      0 0 0.25rem color-mix(in srgb, var(--level-color) 30%, transparent)
+    );
+  }
+
+  .skill-card[data-level='high'] {
+    --level-color: var(--skill-high);
+    --level-glow: drop-shadow(0 0 0.32rem color-mix(in srgb, var(--level-color) 60%, transparent))
+      drop-shadow(0 0 0.85rem color-mix(in srgb, var(--level-color) 30%, transparent));
+    --level-glow-hover: drop-shadow(
+        0 0 0.42rem color-mix(in srgb, var(--level-color) 78%, transparent)
+      )
+      drop-shadow(0 0 1.05rem color-mix(in srgb, var(--level-color) 42%, transparent));
+    --level-text-glow: drop-shadow(
+      0 0 0.35rem color-mix(in srgb, var(--level-color) 48%, transparent)
+    );
+  }
+
+  section#skills .skill-gauge,
+  section#skills .skill-gauge:hover {
+    filter: none;
+    cursor: pointer;
+    width: 112px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .skill-track {
+    fill: var(--skill-track);
+  }
+
+  .skill-lit {
+    filter: var(--level-glow);
+    transition: var(--svg-transition);
+    fill: var(--level-color);
+  }
+
+  .skill-card:hover .skill-lit {
+    filter: var(--level-glow-hover);
+    transition: var(--svg-transition-hover);
+  }
+
+  .skill-level {
+    filter: var(--level-text-glow);
+    fill: var(--level-color);
+    font-weight: 700;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    text-anchor: middle;
+    letter-spacing: 0.14em;
+  }
+
+  .skill-name {
+    transition: var(--svg-transition);
+    color: var(--light-grey);
+    font-size: 1.15rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .skill-card:hover .skill-name {
+    transition: var(--svg-transition-hover);
+    color: #ffffff;
+    text-shadow: 0 0 0.3rem rgba(255, 255, 255, 0.35);
+  }
+
+  .skill-card.is-pulsing .skill-lit,
+  .skill-card.is-pulsing .skill-level {
+    animation: skill-glow-pulse 0.55s ease-out;
+  }
+
+  .skill-card.is-pulsing .skill-name {
+    animation: skill-text-pulse 0.55s ease-out;
+  }
+
+  @keyframes skill-glow-pulse {
+    30% {
+      filter: drop-shadow(0 0 0.4rem #ffffff) drop-shadow(0 0 1rem var(--level-color))
+        drop-shadow(0 0 1.6rem color-mix(in srgb, var(--level-color) 75%, transparent))
+        brightness(1.25);
+    }
+    100% {
+      filter: var(--level-glow-hover);
+    }
+  }
+
+  @keyframes skill-text-pulse {
+    30% {
+      color: #ffffff;
+      text-shadow:
+        0 0 0.5rem #ffffff,
+        0 0 1.25rem var(--level-color);
+    }
   }
 </style>
 
 <section id="skills">
   <h2 class="skills-title">SKILLS</h2>
 
+  <!-- Adjust data-level ("low" | "med" | "high") or duplicate any <li> line to add a skill -->
   <h3 class="skills-subtitle">Hard Skills</h3>
-  <!-- TODO -->
+  <ul class="skills-grid">
+    <li class="skill-card" data-level="high">HTML &amp; CSS</li>
+    <li class="skill-card" data-level="high">JavaScript</li>
+    <li class="skill-card" data-level="high">Responsive UI</li>
+    <li class="skill-card" data-level="high">Git &amp; GitHub</li>
+    <li class="skill-card" data-level="med">TypeScript</li>
+    <li class="skill-card" data-level="med">React &amp; Next.js</li>
+    <li class="skill-card" data-level="med">Node.js</li>
+    <li class="skill-card" data-level="med">Algorithms &amp; DS</li>
+    <li class="skill-card" data-level="low">System Design</li>
+    <li class="skill-card" data-level="low">Linux &amp; DevOps</li>
+  </ul>
 
   <h3 class="skills-subtitle">Soft Skills</h3>
-  <!-- TODO -->
+  <ul class="skills-grid">
+    <li class="skill-card" data-level="high">Problem Solving</li>
+    <li class="skill-card" data-level="high">Self-Learning</li>
+    <li class="skill-card" data-level="high">Adaptability</li>
+    <li class="skill-card" data-level="high">Attention to Detail</li>
+    <li class="skill-card" data-level="med">Communication</li>
+    <li class="skill-card" data-level="med">Teamwork</li>
+    <li class="skill-card" data-level="med">Time Management</li>
+    <li class="skill-card" data-level="med">Critical Thinking</li>
+    <li class="skill-card" data-level="low">Leadership</li>
+    <li class="skill-card" data-level="low">Public Speaking</li>
+  </ul>
 </section>
+
+<script>
+  ;(() => {
+    const WEDGES = [
+      'M8 62 A52 52 0 0 1 32.44 17.9 L41.98 33.17 A34 34 0 0 0 26 62 Z',
+      'M34.79 16.52 A52 52 0 0 1 85.21 16.52 L76.48 32.26 A34 34 0 0 0 43.52 32.26 Z',
+      'M87.56 17.9 A52 52 0 0 1 112 62 L94 62 A34 34 0 0 0 78.02 33.17 Z',
+    ]
+    const LEVELS = { low: 1, med: 2, high: 3 }
+    const pathTags = (paths) => paths.map((d) => `<path d="${d}"/>`).join('')
+
+    document.querySelectorAll('section#skills .skill-card[data-level]').forEach((card) => {
+      const name = card.textContent.trim()
+      const rawLevel = (card.dataset.level || '').toLowerCase()
+      const level = rawLevel in LEVELS ? rawLevel : 'low'
+      const count = LEVELS[level]
+      const label = level.toUpperCase()
+
+      card.dataset.level = level
+      card.innerHTML =
+        `<svg class="skill-gauge" viewBox="0 0 120 72" role="img" aria-label="">` +
+        `<g class="skill-track">${pathTags(WEDGES.slice(count))}</g>` +
+        `<g class="skill-lit">${pathTags(WEDGES.slice(0, count))}</g>` +
+        `<text class="skill-level" x="60" y="57">${label}</text>` +
+        `</svg>` +
+        `<span class="skill-name"></span>`
+
+      card.querySelector('.skill-gauge').setAttribute('aria-label', `${name}: ${label} level`)
+      card.querySelector('.skill-name').textContent = name
+
+      card.addEventListener('click', () => {
+        card.classList.remove('is-pulsing')
+        void card.offsetWidth
+        card.classList.add('is-pulsing')
+      })
+
+      card.addEventListener('animationend', (e) => {
+        if (e.target.classList.contains('skill-lit')) {
+          card.classList.remove('is-pulsing')
+        }
+      })
+    })
+  })()
+</script>
