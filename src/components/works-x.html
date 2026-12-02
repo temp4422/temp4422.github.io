@@ -9,33 +9,33 @@
     overflow: hidden;
   }
   .works-list {
-    width: 100%;
-    height: 100%;
     display: grid;
-    place-items: center;
-    grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
     gap: 2rem;
     padding: 1rem;
+    width: 100%;
+    height: 100%;
   }
 
   .work-item {
+    border-radius: 0.5rem;
+    isolation: isolate;
     width: 100%;
     height: 150px;
-    border-radius: 0.5rem;
     overflow: hidden;
-    isolation: isolate;
   }
 
   .work-item__iframe {
     display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: calc(0.5rem / 0.3);
+    transform-origin: top left;
 
     zoom: 30%;
-    transform-origin: top left;
+    border: 0;
+    border-radius: calc(0.5rem / 0.3);
+    width: 100%;
+    height: 100%;
     pointer-events: none;
   }
   .works-link {
@@ -45,7 +45,7 @@
 </style>
 
 <section id="works">
-  <h2 class="works-title">MY WORKS!</h2>
+  <h2 class="works-title">WORKS</h2>
 
   <a href="works.html" class="works-link">
     <div class="works-list">
