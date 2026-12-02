@@ -6,6 +6,11 @@
     <layout-x />
     <gtm_head-x />
     <style>
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
       section#works {
         display: grid;
         place-items: center;
@@ -34,6 +39,7 @@
         background: transparent;
         width: 100%;
         height: 100%;
+        scroll-margin-top: 6rem;
       }
       @media (min-width: 768px) {
         .work-item {
@@ -43,6 +49,19 @@
       .work-item:hover {
         filter: var(--svg-glow-hover);
         transition: var(--svg-transition-hover);
+      }
+      .work-item:target,
+      .work-item--active {
+        animation: work-item-highlight 1.8s ease;
+      }
+      @keyframes work-item-highlight {
+        0%,
+        35% {
+          filter: var(--svg-glow-hover);
+        }
+        100% {
+          filter: var(--svg-glow);
+        }
       }
       .work-item__link {
         display: grid;
@@ -84,6 +103,17 @@
         text-align: left;
       }
     </style>
+    <script>
+      if (window.location.hash) {
+        window.__initialWorkHash = window.location.hash
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual'
+        }
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search)
+        } catch {}
+      }
+    </script>
   </head>
 
   <body class="works-page">
@@ -97,7 +127,7 @@
       <section id="works">
         <h2 class="works-title">MY WORKS</h2>
 
-        <div class="work-item">
+        <div id="x-drive" class="work-item">
           <a class="work-item__link" target="_blank" href="https://x-drive.ua">
             <iframe
               class="work-item__iframe"
@@ -114,7 +144,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="alpenkrokus" class="work-item">
           <a class="work-item__link" target="_blank" href="https://alpenkrokus.com/">
             <iframe
               style="background: white"
@@ -132,7 +162,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="mountain-cake" class="work-item">
           <a class="work-item__link" target="_blank" href="https://mountain-cake.onrender.com/">
             <iframe
               class="work-item__iframe"
@@ -147,7 +177,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="kartingx" class="work-item">
           <a class="work-item__link" target="_blank" href="https://kart.temp44.top/">
             <iframe
               class="work-item__iframe"
@@ -162,7 +192,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="solomia-portfolio" class="work-item">
           <a class="work-item__link" target="_blank" href="https://solomia-portfolio.netlify.app/">
             <iframe
               class="work-item__iframe"
@@ -177,7 +207,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="freecodecamp" class="work-item">
           <a
             class="work-item__link"
             target="_blank"
@@ -196,7 +226,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="playground" class="work-item">
           <a
             class="work-item__link"
             target="_blank"
@@ -215,7 +245,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="password-generator" class="work-item">
           <a class="work-item__link" target="_blank" href="https://passwd.temp44.top/">
             <iframe
               class="work-item__iframe"
@@ -230,7 +260,7 @@
           </div>
         </div>
 
-        <div class="work-item">
+        <div id="qr-code-generator" class="work-item">
           <a class="work-item__link" target="_blank" href="https://qr.temp44.top/">
             <iframe
               class="work-item__iframe"
@@ -245,6 +275,98 @@
           </div>
         </div>
       </section>
+
+      <script>
+        function decodeHash(hash) {
+          try {
+            return decodeURIComponent(hash.slice(1))
+          } catch {
+            return hash.slice(1)
+          }
+        }
+
+        function highlightItem(target) {
+          document.querySelectorAll('.work-item--active').forEach((item) => {
+            item.classList.remove('work-item--active')
+          })
+          void target.offsetWidth
+          target.classList.add('work-item--active')
+          target.addEventListener(
+            'animationend',
+            () => {
+              target.classList.remove('work-item--active')
+            },
+            { once: true },
+          )
+        }
+
+        function scrollToWork(hash, restoreHash) {
+          if (!hash) return
+          const target = document.getElementById(decodeHash(hash))
+
+          if (restoreHash && window.location.hash !== hash) {
+            try {
+              history.replaceState(null, '', window.location.pathname + window.location.search + hash)
+            } catch {}
+          }
+
+          if (!target) return
+
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          target.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'center',
+          })
+          highlightItem(target)
+        }
+
+        const initialHash = window.__initialWorkHash || window.location.hash
+        if (initialHash) {
+          let hasScrolled = false
+          let pageRevealFired = false
+
+          const runInitialScroll = () => {
+            if (hasScrolled) return
+            hasScrolled = true
+            scrollToWork(initialHash, true)
+          }
+
+          window.addEventListener(
+            'pagereveal',
+            (event) => {
+              pageRevealFired = true
+              if (event.viewTransition) {
+                event.viewTransition.finished.finally(() => requestAnimationFrame(runInitialScroll))
+              } else {
+                requestAnimationFrame(runInitialScroll)
+              }
+            },
+            { once: true },
+          )
+
+          const scheduleFallback = () => {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                if (!pageRevealFired) {
+                  runInitialScroll()
+                }
+              })
+            })
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scheduleFallback, { once: true })
+          } else {
+            scheduleFallback()
+          }
+        }
+
+        window.addEventListener('hashchange', () => {
+          if (window.location.hash) {
+            scrollToWork(window.location.hash, false)
+          }
+        })
+      </script>
 
       <!-- <script>
         document.querySelectorAll('.work-item').forEach(async (item) => {
