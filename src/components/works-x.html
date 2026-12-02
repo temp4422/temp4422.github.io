@@ -20,6 +20,8 @@
   }
 
   .work-item {
+    display: block;
+    cursor: pointer;
     border-radius: 0.5rem;
     isolation: isolate;
     width: 100%;
@@ -38,50 +40,44 @@
     height: 100%;
     pointer-events: none;
   }
-  .works-link {
-    width: 100%;
-    height: 100%;
-  }
 </style>
 
 <section id="works">
   <h2 class="works-title">WORKS</h2>
 
-  <a href="works.html" class="works-link">
-    <div class="works-list">
-      <div class="work-item">
-        <iframe
-          class="work-item__iframe"
-          loading="lazy"
-          scrolling="no"
-          src="https://x-drive.ua/"
-        ></iframe>
-      </div>
-      <div class="work-item">
-        <iframe
-          style="background: white"
-          class="work-item__iframe"
-          loading="lazy"
-          scrolling="no"
-          src="https://alpenkrokus.com/"
-        ></iframe>
-      </div>
-      <div class="work-item">
-        <iframe
-          class="work-item__iframe"
-          loading="lazy"
-          scrolling="no"
-          src="https://mountain-cake.onrender.com/"
-        ></iframe>
-      </div>
-      <div class="work-item">
-        <iframe
-          class="work-item__iframe"
-          loading="lazy"
-          scrolling="no"
-          src="https://kart.temp44.top/"
-        ></iframe>
-      </div>
-    </div>
-  </a>
+  <div class="works-list">
+    <a href="works.html" class="work-item">
+      <iframe
+        class="work-item__iframe"
+        loading="lazy"
+        scrolling="no"
+        src="https://x-drive.ua/"
+      ></iframe>
+    </a>
+    <a href="works.html" class="work-item">
+      <iframe
+        style="background: white"
+        class="work-item__iframe"
+        loading="lazy"
+        scrolling="no"
+        src="https://alpenkrokus.com/"
+      ></iframe>
+    </a>
+    <a href="works.html" class="work-item">
+      <iframe
+        class="work-item__iframe"
+        loading="lazy"
+        scrolling="no"
+        src="https://mountain-cake.onrender.com/"
+      ></iframe>
+    </a>
+    <a href="works.html" class="work-item">
+      <iframe
+        class="work-item__iframe"
+        loading="lazy"
+        scrolling="no"
+        src="https://kart.temp44.top/"
+      ></iframe>
+    </a>
+  </div>
 </section>
