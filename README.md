@@ -20,7 +20,7 @@ Components cannot include other components. CSS class names are not renamed or s
 - **Write blog posts** in `src/blog/` as Markdown. The first `#` heading supplies the page title; otherwise the filename is used. Filenames ending in `-uk.md` produce Ukrainian pages. Only add Markdown you trust: it can contain HTML.
 - **Add images, fonts, or scripts** to `src/assets/`. The build copies this folder to `dist/assets/`.
 
-Run `npm run build` once, or `npm run watch` to rebuild whenever a file in `src/` changes. Edit the `BUILD OPTIONS` at the top of `index.js` to enable minification or WebP copies. Restart the watcher after changing build options.
+Run `npm run dev` to build and preview the site locally with live reload. Use the Local URL printed in the terminal (usually `http://localhost:3000`); both `/works` and `/works.html` open the Works page in dev. Run `npm run watch` if you want rebuilds without a server. Edit the `BUILD OPTIONS` at the top of `index.js` to enable minification or WebP copies, then restart the watcher.
 
 `npm run build` deletes and recreates `dist/`, so renamed or deleted files aren't published. `npm run watch` rebuilds without clearing `dist/`. Keep anything you want to save in `src/`, not `dist/`, and deploy the freshly built `dist/` to your static host.
 

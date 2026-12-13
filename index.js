@@ -14,7 +14,7 @@ const options = {
 }
 
 export const sourceFolder = 'src'
-const outputFolder = 'dist'
+export const outputFolder = 'dist'
 const assetsFolder = path.join(sourceFolder, 'assets')
 const outputAssets = path.join(outputFolder, 'assets')
 

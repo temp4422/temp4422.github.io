@@ -17,7 +17,7 @@
   "packageManager": "npm@12.2.3",
   "scripts": {
     "//1": "🔹 BASIC COMMANDS",
-    "dev": "browser-sync start --server 'dist/' --files 'src/' --port 3000 --no-open --no-notify & node watch.js",
+    "dev": "node watch.js --serve",
     "dev2": "serve dist/ & node watch.js",
     "prebuild": "npm run lint && npm run format",
     "build": "node index.js",
