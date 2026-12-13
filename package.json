@@ -37,6 +37,7 @@
   "devDependencies": {
     "browser-sync": "^3.0.4",
     "html-minifier": "^4.0.0",
+    "serve": "^14.2.8",
     "sharp": "^0.35.5",
     "uglify-js": "^3.19.3"
   },

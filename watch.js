@@ -1,33 +1,15 @@
-import fs from 'node:fs'
-import { kissX, MDtoHTML, optimizeHTML, convertImages } from './index.js'
-// import { exec } from 'node:child_process'
+import { watch } from 'node:fs/promises'
+import { buildSite, sourceFolder } from './index.js'
 
-// Watch file changes and rebuild
-fs.watch('./src/', { recursive: true }, (event, filename) => {
-  console.log(`Detected ${event} in ${filename}`)
-  MDtoHTML()
-  kissX()
-  // optimizeHTML()
-  // convertImages()
-})
+await buildSite()
+console.log(`Watching ${sourceFolder}/ for changes...`)
 
-// // Exec shell command
-// fs.watch('./index.js', { recursive: true }, (event, filename) => {
-//   console.log(`Runing npm run serve`)
-//   exec('node index.js', (error, stdout, stderr) => {
-//     if (error) return console.log(`error: ${error.message}`)
-//     if (stderr) return console.log(`stderr: ${stderr}`)
-//     console.log(`stdout: ${stdout}`)
-//   })
-//   console.log(`Listening on localhost:3000`)
-// })
-
-// //Watch file changes and rebuild
-// fs.watch('./convertcss.js', { recursive: true }, (event, filename) => {
-//   console.log(`Detected ${event} in ${filename}`)
-//   exec('node convertcss.js', (error, stdout, stderr) => {
-//     if (error) return console.log(`error: ${error.message}`)
-//     if (stderr) return console.log(`stderr: ${stderr}`)
-//     console.log(`stdout: ${stdout}`)
-//   })
-// })
+// Wait for each build to finish before starting the next one.
+for await (const { filename } of watch(sourceFolder, { recursive: true })) {
+  console.log(`Changed: ${filename ?? sourceFolder}`)
+  try {
+    await buildSite()
+  } catch (error) {
+    console.error(error)
+  }
+}

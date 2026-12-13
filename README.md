@@ -6,46 +6,24 @@ Greetings! This is my dev portfolio. Let me acquaintance you with my works ;)
 
 ## Philosophy
 
-Trying to [KISS](https://en.wikipedia.org/wiki/KISS_principle), while using latest and greatest core web technologies e.g. Web Components, SVG Sprites, ESNext, etc.
+[KISS](https://en.wikipedia.org/wiki/KISS_principle)
 
 ## My framework: KISS-X
 
-Use simplest html elements as components and combine them in static pages with simple script.
+KISS-X assembles static HTML pages from reusable snippets. For example, put `<navmenu-x />` in a page to insert the contents of `src/components/navmenu-x.html`. Use letters, numbers, and underscores before the `-x`, and keep the space before `/>`.
 
-How is works ?
+Components cannot include other components. CSS class names are not renamed or scoped by the build, so use distinct names where styles should not overlap.
 
-Make html tamplate with any tags that ends with '-x': <my_tag-x />. Traverse components dir and replace this tags with content of files that named coresponding to this tags. Do this for each page. End result: static pages.
+## Building the site
 
-DX is satisfying, because tend to modular approch with simple components, trying to reapeat modern frameworks e.g. React.
+- **Edit pages** in `src/pages/` and reusable HTML in `src/components/`.
+- **Write blog posts** in `src/blog/` as Markdown. The first `#` heading supplies the page title; otherwise the filename is used. Filenames ending in `-uk.md` produce Ukrainian pages. Only add Markdown you trust: it can contain HTML.
+- **Add images, fonts, or scripts** to `src/assets/`. The build copies this folder to `dist/assets/`.
 
-## KISS-X aims:
+Run `npm run build` once, or `npm run watch` to rebuild whenever a file in `src/` changes. Edit the `BUILD OPTIONS` at the top of `index.js` to enable minification or WebP copies. Restart the watcher after changing build options.
 
-- Build static website without using any secondary libraries in production only core web technologies.
-- DX of modern frameworks like next (at least some), components approach.
-- No config delpoyment, just throw `dist` folder to any static server.
-
-## Rules & Constraints:
-
-- At the moment have to use tailwindcss for proper classes, because components with same classnames brake code.
-- Flat components encapsulation: at this moment, you can't include component inside another component
-- Currently optimzeCSS() function is not working properly.
-- Do NOT use same class and id names.
+`npm run build` deletes and recreates `dist/`, so renamed or deleted files aren't published. `npm run watch` rebuilds without clearing `dist/`. Keep anything you want to save in `src/`, not `dist/`, and deploy the freshly built `dist/` to your static host.
 
 ## Next.js
 
 - Use Next.js on custom subdomain `/next`
-
-## TODO
-
-- Use components inside components
-- Fix optimzeCSS() - may take very much time, probably rebuilding from ground up.
-
-### CSS
-
-- Use css classes selectors to make css modules scope, and css tag selectors for global scope.
-- Use css classes inside `<style></style>` block inside each component, all related css classes will be replaced with `ks-<hash>`.
-
-## Deployment
-
-1. `npm run build` - build static pages according to explanation above using custom JS script
-2. Deploy anywhere on static hosting
