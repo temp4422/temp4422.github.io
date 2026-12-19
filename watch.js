@@ -1,19 +1,12 @@
 import { watch } from 'node:fs/promises'
-import browserSync from 'browser-sync'
-import { buildSite, outputFolder, sourceFolder } from './index.js'
+import { buildSite, sourceFolder } from './index.js'
+import { startServer } from './serve.js'
 
 const serve = process.argv.includes('--serve')
 
 // Finish generating the pages before the dev server starts serving them.
-await buildSite()
-if (serve) {
-  browserSync.init({
-    server: { baseDir: outputFolder, serveStaticOptions: { extensions: ['html'] } },
-    port: 3000,
-    open: false,
-    notify: false,
-  })
-}
+buildSite()
+const devServer = serve ? startServer({ liveReload: true }) : null
 
 console.log(`Watching ${sourceFolder}/ for changes...`)
 
@@ -21,8 +14,8 @@ console.log(`Watching ${sourceFolder}/ for changes...`)
 for await (const { filename } of watch(sourceFolder, { recursive: true })) {
   console.log(`Changed: ${filename ?? sourceFolder}`)
   try {
-    await buildSite()
-    if (serve) browserSync.reload()
+    buildSite()
+    devServer?.reload()
   } catch (error) {
     console.error(error)
   }

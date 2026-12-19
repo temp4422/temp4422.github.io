@@ -1,17 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import htmlMinifier from 'html-minifier'
 import { marked } from 'marked'
-import sharp from 'sharp'
-import uglify from 'uglify-js'
-
-// BUILD OPTIONS: Change false to true to turn on a step.
-const options = {
-  minifyHtml: false,       // Shrink generated pages, including blog posts and inline CSS/JS.
-  minifyJavaScript: false, // Minify .js files directly in src/assets/ and write them to dist/.
-  convertImages: false,   // Make WebP copies of JPG and PNG files from src/assets/img/jpg/.
-  webpQuality: 5,         // 1–100: higher is sharper, but usually makes larger files.
-}
 
 export const sourceFolder = 'src'
 export const outputFolder = 'dist'
@@ -19,16 +8,13 @@ const assetsFolder = path.join(sourceFolder, 'assets')
 const outputAssets = path.join(outputFolder, 'assets')
 
 // Both `npm run build` and `npm run watch` run these same steps.
-export async function buildSite() {
+export function buildSite() {
   console.log('Building site...')
   fs.mkdirSync(outputFolder, { recursive: true })
 
   buildPages()
   buildBlog()
   copyAssets()
-
-  if (options.minifyJavaScript) minifyJavaScript()
-  if (options.convertImages) await convertImagesToWebP()
 
   console.log(`Build complete: ${outputFolder}/`)
 }
@@ -66,19 +52,10 @@ function copyAssets() {
 
 function writePage(outputPath, template) {
   // A tag like <navmenu-x /> inserts src/components/navmenu-x.html. One pass only.
-  let html = template.replace(/<(\w+-x) \/>/g, (tag, componentName) => {
+  const html = template.replace(/<(\w+-x) \/>/g, (tag, componentName) => {
     const componentPath = path.join(sourceFolder, 'components', `${componentName}.html`)
     return fs.readFileSync(componentPath, 'utf8')
   })
-
-  if (options.minifyHtml) {
-    html = htmlMinifier.minify(html, {
-      collapseWhitespace: true,
-      removeComments: true,
-      minifyJS: true,
-      minifyCSS: true,
-    })
-  }
 
   fs.writeFileSync(outputPath, html, 'utf8')
 }
@@ -138,29 +115,6 @@ function blogTemplate(title, content, language) {
 `
 }
 
-function minifyJavaScript() {
-  for (const fileName of filesIn(assetsFolder, '.js')) {
-    const sourcePath = path.join(assetsFolder, fileName)
-    const code = fs.readFileSync(sourcePath, 'utf8')
-    const result = uglify.minify(code, { toplevel: true })
-    if (result.error) throw new Error(`Could not minify ${sourcePath}: ${result.error.message}`)
-
-    fs.writeFileSync(path.join(outputFolder, fileName), result.code, 'utf8')
-  }
-}
-
-async function convertImagesToWebP() {
-  const imagesFolder = path.join(assetsFolder, 'img', 'jpg')
-  const outputImages = path.join(outputAssets, 'img')
-  fs.mkdirSync(outputImages, { recursive: true })
-
-  for (const fileName of filesIn(imagesFolder, '.jpg', '.png')) {
-    const inputPath = path.join(imagesFolder, fileName)
-    const outputPath = path.join(outputImages, `${path.parse(fileName).name}.webp`)
-    await sharp(inputPath).webp({ quality: options.webpQuality }).toFile(outputPath)
-  }
-}
-
 function filesIn(folder, ...extensions) {
   const entries = fs.readdirSync(folder, { withFileTypes: true })
   return entries
@@ -171,5 +125,5 @@ function filesIn(folder, ...extensions) {
 if (import.meta.main) {
   // A full build starts fresh so deleted pages and assets aren't published again.
   fs.rmSync(outputFolder, { recursive: true, force: true })
-  await buildSite()
+  buildSite()
 }

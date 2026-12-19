@@ -18,10 +18,9 @@
   "scripts": {
     "//1": "🔹 BASIC COMMANDS",
     "dev": "node watch.js --serve",
-    "dev2": "serve dist/ & node watch.js",
     "prebuild": "npm run lint && npm run format",
     "build": "node index.js",
-    "start": "serve dist/",
+    "start": "node serve.js",
     "watch": "node watch.js",
     "webpack": "webpack --watch & webpack serve --open",
     "lint": "echo lint",
@@ -33,13 +32,6 @@
     "build-next": "next build",
     "start-next": "next start",
     "lint-next": "next lint"
-  },
-  "devDependencies": {
-    "browser-sync": "^3.0.4",
-    "html-minifier": "^5.5.3",
-    "serve": "^14.2.8",
-    "sharp": "^0.35.6",
-    "uglify-js": "^3.19.3"
   },
   "dependencies": {
     "marked": "^18.4.1"
