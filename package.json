@@ -1,6 +1,6 @@
 {
   "name": "dev-portfolio",
-  "version": "3.1.1",
+  "version": "4.0.1",
   "description": "My personal portfolio website https://temp4422.github.io",
   "homepage": "https://temp4422.github.io",
   "keywords": [
@@ -22,11 +22,8 @@
     "build": "node index.js",
     "start": "node serve.js",
     "watch": "node watch.js",
-    "webpack": "webpack --watch & webpack serve --open",
-    "lint": "echo lint",
-    "format": "echo npx prettier --write src/",
-    "minify": "echo npx terser dist/server.js --module --ecma 2022 --compress drop_console=true --mangle --output dist/server.js",
-    "lighthouse": "echo cd ./lighthouse/ && lighthouse http://localhost:3000 --quiet --chrome-flags='--headless'",
+    "lint": "node lint.js",
+    "format": "node format.js",
     "//2": "🔹 NEXT COMMANDS",
     "dev-next": "next dev",
     "build-next": "next build",
