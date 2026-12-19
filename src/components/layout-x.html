@@ -16,8 +16,8 @@
   /****************************** GENERAL ******************************/
   /* @import url('https://fonts.googleapis.com/css2?family=Marck+Script&display=swap'); */
   @font-face {
-    font-family: 'Marck Script';
     src: url('/assets/fonts/Marck_Script/MarckScript-Regular.ttf') format('truetype');
+    font-family: 'Marck Script';
     font-display: swap; /*avoid showing invisible text*/
     /* https://developer.chrome.com/docs/lighthouse/performance/font-display/?utm_source=lighthouse&utm_medium=devtools */
   }
@@ -52,64 +52,64 @@
   }
 
   body {
-    font-family: 'Marck Script', cursive;
-    font-size: 1.5rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    margin: 0 auto;
     max-width: 768px;
     /* Pancake stack. 100vh brake background liear-gradient */
     /* height: 100vh; */
     height: 100%;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    margin: 0 auto;
     overflow-x: hidden;
     color: var(--light-grey);
+    font-size: 1.5rem;
+    font-family: 'Marck Script', cursive;
     /* background: linear-gradient(to bottom, #202020 66%, #101010); */
   }
   /* Fix background mismatch at page bottom when width > 768px */
   body::before {
-    content: '';
     position: fixed;
-    inset: 0;
     z-index: -1;
+    inset: 0;
     background: linear-gradient(to bottom, #202020 66%, #101010);
+    content: '';
   }
   main {
-    margin: 4rem auto;
     display: grid;
     place-items: center;
+    margin: 4rem auto;
   }
   h1,
   h2,
   h3 {
-    text-align: center;
     margin: 2rem 1rem;
     padding: 2rem 0;
+    text-align: center;
   }
 
   p {
-    text-align: center;
     margin: 3rem 1rem;
+    text-align: center;
   }
 
   a {
-    text-decoration: none;
-    color: #4682b4;
     transition:
       color 0.3s ease-in-out,
       box-shadow 0.3s ease-in-out;
+    color: #4682b4;
+    text-decoration: none;
   }
   a:hover {
-    color: white;
     filter: var(--svg-glow-hover);
+    color: white;
   }
   img {
     display: block;
     max-width: 100%;
   }
   svg {
-    cursor: pointer;
     filter: var(--svg-glow);
     transition: var(--svg-transition);
+    cursor: pointer;
   }
   /* img:hover, */
   svg:hover {
@@ -128,8 +128,8 @@
     /* -webkit-border-radius: 10px; */
   }
   ::-webkit-scrollbar-thumb {
-    background: #6d6d6d;
     border-radius: 10px;
+    background: #6d6d6d;
     /* -webkit-border-radius: 10px; */
   }
   /* } */

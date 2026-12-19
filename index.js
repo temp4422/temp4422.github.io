@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { marked } from 'marked'
+import { escapeHtml, parseMarkdown } from './markdown.js'
 
 export const sourceFolder = 'src'
 export const outputFolder = 'dist'
@@ -38,7 +38,7 @@ function buildBlog() {
     const markdown = fs.readFileSync(path.join(blogFolder, fileName), 'utf8')
     const title = blogTitle(postName, markdown)
     const language = postName.endsWith('-uk') ? 'uk' : 'en'
-    const content = marked.parse(markdown)
+    const content = parseMarkdown(markdown)
 
     writePage(path.join(outputBlog, `${postName}.html`), blogTemplate(title, content, language))
   }
@@ -71,16 +71,6 @@ function blogTitle(postName, markdown) {
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(' ')
   return escapeHtml(title || 'Blog')
-}
-
-function escapeHtml(text) {
-  // A title is plain text, not HTML. Escape special characters before inserting it.
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
 }
 
 function blogTemplate(title, content, language) {
