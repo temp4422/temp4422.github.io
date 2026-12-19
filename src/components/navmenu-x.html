@@ -12,22 +12,24 @@
 
   /* #region NAV BUTTON (with animation) */
   /* Toggle nav button */
-  #nav__checkbox:checked ~ .nav__button {
-    animation: menu-spin var(--transision-time-out) cubic-bezier(0.1, -0.15, 0.05, 1.9);
-    animation-fill-mode: forwards;
+  @media (prefers-reduced-motion: no-preference) {
+    #nav__checkbox:checked ~ .nav__button {
+      animation: menu-spin var(--transision-time-out) cubic-bezier(0.1, -0.15, 0.05, 1.9);
+      animation-fill-mode: forwards;
+    }
   }
   #nav__checkbox:checked ~ .nav__button .nav__button__line:nth-child(1) {
     transition: var(--transision-time-out);
-    transform: rotate(45deg) translate(0.5rem, 0.5rem);
+    transform: translateY(0.8rem) rotate(45deg);
   }
   #nav__checkbox:checked ~ .nav__button .nav__button__line:nth-child(2) {
     opacity: 0;
     transition: var(--transision-time-out);
-    transform: rotate(360deg);
+    transform: rotate(90deg);
   }
   #nav__checkbox:checked ~ .nav__button .nav__button__line:nth-child(3) {
     transition: var(--transision-time-out);
-    transform: rotate(-45deg) translate(0.6rem, -0.65rem);
+    transform: translateY(-0.8rem) rotate(-45deg);
   }
 
   .nav__button {
@@ -35,13 +37,13 @@
     top: 0;
     right: 0;
     display: grid;
-    align-content: space-evenly;
+    align-content: center;
     gap: 0.5rem;
     width: 3rem;
     height: 3rem;
     background: rgba(186, 186, 186, 0.377);
     margin: 1.5rem;
-    padding: 0.6rem;
+    padding: 0.55rem 0.6rem;
     border-radius: 30%;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
@@ -95,9 +97,11 @@
     /* aspect-ratio: 1; */
     /* #endregion Squircle Shape  */
   }
-  .nav__button.nav__button--animated {
-    animation: menu-spin-back var(--transision-time-in) ease-in-out;
-    animation-fill-mode: forwards;
+  @media (prefers-reduced-motion: no-preference) {
+    .nav__button.nav__button--animated {
+      animation: menu-spin-back var(--transision-time-in) ease-in-out;
+      animation-fill-mode: forwards;
+    }
   }
   html.nav-button-hidden .nav__button {
     opacity: 0;
@@ -127,7 +131,7 @@
   }
   .nav__button__line:nth-child(1) {
     transition: var(--transision-time-in);
-    transform: rotate(0) translate(0);
+    transform: translateY(0) rotate(0);
   }
   .nav__button__line:nth-child(2) {
     opacity: 1;
@@ -136,25 +140,23 @@
   }
   .nav__button__line:nth-child(3) {
     transition: var(--transision-time-in);
-    transform: rotate(0) translate(0);
+    transform: translateY(0) rotate(0);
   }
 
   @keyframes menu-spin {
     0% {
-    }
-    50% {
+      transform: rotate(0deg);
     }
     100% {
-      transform: rotate(360deg);
+      transform: rotate(90deg);
     }
   }
   @keyframes menu-spin-back {
     0% {
-    }
-    50% {
+      transform: rotate(90deg);
     }
     100% {
-      transform: rotate(-180deg);
+      transform: rotate(0deg);
     }
   }
   /* #endregion */
@@ -182,6 +184,7 @@
     gap: var(--nav-links-gap);
     place-items: start center;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: none;
   }
   @media (min-width: 600px) {
@@ -623,28 +626,8 @@
 <script>
   /****************************** Navigation menu ******************************/
   const navButton = document.querySelector('.nav__button')
-  const navPanel = document.querySelector('.nav__panel')
-  const body = document.querySelector('body')
   const checkbox = document.querySelector('#nav__checkbox')
 
-  function toggleOverflow() {
-    setTimeout(() => {}, 500)
-
-    if (body.clientWidth < 600) {
-      if (body.style.overflow === '') {
-        body.style.overflow = 'hidden'
-        // body.style.paddingRight = '10px' // Prevent page shift
-        // navButton.style.right = '10px' // Prevent navButton shift
-      } else {
-        body.style.overflow = ''
-        // body.style.paddingRight = '0'
-        // navButton.style.right = '0'
-      }
-    }
-  }
-
-  navButton.addEventListener('click', toggleOverflow, false)
-  navPanel.addEventListener('click', toggleOverflow, false)
   checkbox.addEventListener(
     'change',
     () => {
