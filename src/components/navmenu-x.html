@@ -24,7 +24,7 @@
   }
   #nav__checkbox:checked ~ .nav__button .nav__button__line:nth-child(2) {
     opacity: 0;
-    transition: var(--transision-time-out);
+    transition: calc(var(--transision-time-out) / 4) ease-out;
     transform: rotate(90deg);
   }
   #nav__checkbox:checked ~ .nav__button .nav__button__line:nth-child(3) {
